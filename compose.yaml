@@ -1,0 +1,17 @@
+services:
+  db:
+    image: postgres:17
+    environment:
+      POSTGRES_DB: cowork
+      POSTGRES_PASSWORD: ${DB_PASSWORD:?set DB_PASSWORD}
+      APP_PASSWORD: ${APP_PASSWORD:?set APP_PASSWORD}
+    volumes:
+      - data:/var/lib/postgresql/data
+      - ./db:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test: ["CMD-SHELL","pg_isready -h localhost -U postgres -d cowork"]
+      interval: 2s
+      timeout: 3s
+      retries: 60
+volumes:
+  data:
